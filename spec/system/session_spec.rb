@@ -5,10 +5,6 @@ require "rails_helper"
 RSpec.describe "セッション管理", type: :system do
   let(:user) { FactoryBot.create(:user) }
 
-  before do
-    driven_by(:selenium_chrome_headless)
-  end
-
   scenario "ログインすると、状況整理の入力画面に遷移する" do
     visit root_path
 
