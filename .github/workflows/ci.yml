@@ -116,9 +116,13 @@ jobs:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432
         run: bin/rails tailwindcss:build
 
+      - name: Allow Chrome sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
       - name: Run RSpec
         env:
           RAILS_ENV: test
           DATABASE_URL: postgres://postgres:postgres@localhost:5432
           CHROME_VERSION: "157"
+          SE_SKIP_DRIVER_IN_PATH: "true"
         run: bin/rails db:test:prepare && bundle exec rspec
