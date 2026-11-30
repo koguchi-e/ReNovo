@@ -8,7 +8,6 @@ RSpec.describe "Tasks", type: :system do
   let!(:task) { FactoryBot.create(:task, situation: situation) }
 
   before do
-    driven_by(:selenium_chrome_headless)
     sign_in_as(user)
   end
 

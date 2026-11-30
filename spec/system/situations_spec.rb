@@ -6,7 +6,6 @@ RSpec.describe "Situations", type: :system do
   let(:user) { FactoryBot.create(:user) }
 
   before do
-    driven_by(:selenium_chrome_headless)
     sign_in_as(user)
   end
 
